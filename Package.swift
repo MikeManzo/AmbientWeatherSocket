@@ -4,21 +4,31 @@
 import PackageDescription
 
 let package = Package(
-    name: "AmbientWeatherSocket",
+    name: "AmbientWeather",
+    platforms: [
+        .iOS(.v16),
+        .macOS(.v15)
+    ],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
-            name: "AmbientWeatherSocket",
-            targets: ["AmbientWeatherSocket"]),
+            name: "AmbientWeather",
+            targets: ["AmbientWeather"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/daltoniam/Starscream.git", from: "4.0.8")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "AmbientWeatherSocket"),
+            name: "AmbientWeather",
+            dependencies: ["Starscream"],
+            path: "Sources"),
         .testTarget(
-            name: "AmbientWeatherSocketTests",
-            dependencies: ["AmbientWeatherSocket"]
+            name: "AmbientWeatherTests",
+            dependencies: ["AmbientWeather"]
         ),
-    ]
+    ],
+    swiftLanguageModes: [.v5]
 )
